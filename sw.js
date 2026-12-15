@@ -1,5 +1,5 @@
 /* صدقة جارية — عامل الخدمة: يفتح الموقع بلا إنترنت بعد أول زيارة */
-var CACHE = 'sadaqa-v3';
+var CACHE = 'sadaqa-mohamed-wld-amir-v1';
 var CORE = [
   './',
   'index.html',
