@@ -28,7 +28,11 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.map(function (k) { return k === CACHE ? null : caches.delete(k); }));
+    return Promise.all(keys.map(function (k) {
+      if (k === CACHE) { return null; }
+      // only clean up older caches of this site; never another site's cache
+      return k.indexOf('sadaqa-mohamed-wld-amir') === 0 ? caches.delete(k) : null;
+    }));
   }).then(function () { return self.clients.claim(); }));
 });
 
