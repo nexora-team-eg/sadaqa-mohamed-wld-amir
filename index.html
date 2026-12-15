@@ -31,7 +31,7 @@
   Promise.all([fetch('body-a.html').then(function(r){return r.text();}),fetch('body-b.html').then(function(r){return r.text();})])
     .then(function(parts){
       document.getElementById('app').innerHTML = parts.join('');
-      return load('4-config.js').then(function(){ return load('3-app.js'); });
+      return load('config.js').then(function(){ return load('3-app.js'); });
     });
 })();
 </script>
